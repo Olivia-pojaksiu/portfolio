@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLIVIA — AI & Machine Learning Engineer</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F1E8',
+                        beige: '#EAE3D6',
+                        nearblack: '#1A1A1A',
+                        charcoal: '#57534E',
+                        gold: '#C99A55',
+                        borderline: 'rgba(26, 26, 26, 0.14)',
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Design System Styles */
+        :root {
+            --bg-cream: #F5F1E8;
+            --bg-beige: #EAE3D6;
+            --text-dark: #1A1A1A;
+            --accent-gold: #C99A55;
+            --border-hairline: rgba(26, 26, 26, 0.14);
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.8s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F1E8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C99A55;
+            border-radius: 10px;
+        }
+
+        /* Custom Cursor */
+        #cursor-dot, #cursor-ring {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            z-index: 9999;
+            transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #1A1A1A;
+        }
+
+        #cursor-ring {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(26, 26, 26, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #1A1A1A;
+            white-space: nowrap;
+        }
+
+        #cursor-ring.active-hover {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(201, 154, 85, 0.15);
+            border-color: #C99A55;
+        }
+
+        /* Hero Letter Mask Animations */
+        .char-wrap {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .char-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            animation: revealChar 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes revealChar {
+            0% { transform: translateY(110%); }
+            100% { transform: translateY(0%); }
+        }
+
+        /* Floating ID Card Pendulum Animation */
+        @keyframes pendulumSway {
+            0% { transform: rotate(-2.8deg); }
+            50% { transform: rotate(2.8deg); }
+            100% { transform: rotate(-2.8deg); }
+        }
+
+        .id-card-wrapper {
+            transform-origin: top center;
+            animation: pendulumSway 8s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        .id-card-3d {
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Specular Sheen Effect */
+        .id-card-sheen {
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 60%);
+            pointer-events: none;
+        }
+
+        /* Editorial Hairlines */
+        .hairline-bottom {
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .hairline-top {
+            border-top: 1px solid var(--border-hairline);
+        }
+        .hairline-right {
+            border-right: 1px solid var(--border-hairline);
+        }
+
+        /* Magnetic Button Base */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Modal Overlay Backdrop */
+        .modal-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Page Loader Curtain */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background-color: #1A1A1A;
+            color: #F5F1E8;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .loader-hidden {
+            transform: translateY(-100%);
+        }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: #C99A55;
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* ID Card Scanning & Precision Corner Brackets */
+        .card-bracket {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: rgba(201, 154, 85, 0.35);
+            border-style: solid;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 25;
+        }
+        .bracket-tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+        .bracket-tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+        .bracket-bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+        .bracket-br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+        .id-card-3d.scanning .card-bracket {
+            border-color: #C99A55;
+            box-shadow: 0 0 10px rgba(201, 154, 85, 0.7);
+        }
+
+        .id-card-3d.verified-flash .card-bracket {
+            border-color: #10B981;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.8);
+        }
+
+        /* Laser Scan Sweep Beam */
+        .card-scan-laser {
+            position: absolute;
+            top: -10%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #C99A55 20%, #FFFFFF 50%, #C99A55 80%, transparent 100%);
+            box-shadow: 0 0 15px #C99A55, 0 4px 18px rgba(201, 154, 85, 0.6);
+            z-index: 30;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .card-scan-laser::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            background: linear-gradient(to top, rgba(201, 154, 85, 0.22), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes laserSweepAnim {
+            0% { top: -5%; opacity: 1; }
+            85% { top: 102%; opacity: 1; }
+            100% { top: 102%; opacity: 0; }
+        }
+
+        .card-scan-laser.active-scan {
+            animation: laserSweepAnim 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* QR Code Laser Scan & Emerald Pulse */
+        .qr-scan-laser {
+            position: absolute;
+            top: -10%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #C99A55;
+            box-shadow: 0 0 8px #C99A55;
+            z-index: 30;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .qr-scan-laser.active-scan {
+            animation: laserSweepAnim 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .qr-pulse-active {
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.75) !important;
+            border-color: #10B981 !important;
+            background-color: rgba(16, 185, 129, 0.12) !important;
+            transform: scale(1.05);
+        }
+
+        .qr-pulse-active svg {
+            color: #10B981 !important;
+            filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.8));
+        }
+
+        .blink-dot {
+            animation: blinkFade 0.6s infinite alternate;
+        }
+        @keyframes blinkFade {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="selection:bg-gold selection:text-nearblack text-nearblack">
+
+    <!-- Scroll Progress Top Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Desktop Cursor -->
+    <div id="cursor-dot" class="hidden md:block"></div>
+    <div id="cursor-ring" class="hidden md:block"><span id="cursor-text"></span></div>
+
+    <!-- Page Loading Curtain Animation -->
+    <div id="page-loader">
+        <div class="font-serif italic text-3xl md:text-5xl tracking-wide mb-4 animate-pulse">OLIVIA</div>
+        <div class="font-mono text-xs text-gold tracking-widest uppercase">Aspiring machine learning enthusiast // 2026</div>
+    </div>
+
+    <!-- FIXED TOP NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 mix-blend-difference py-5 px-6 md:px-12 transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto flex justify-between items-center text-cream">
+            <a href="#hero" class="font-serif font-bold text-xl tracking-tight flex items-center gap-1 group hover-trigger" data-cursor="HOME">
+                <span>OLIVIA</span>
+                <span class="text-xs font-mono text-gold group-hover:rotate-12 transition-transform">©</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-mono text-xs uppercase tracking-widest">
+                <a href="#about" class="hover:text-gold transition-colors hover-trigger" data-cursor="VIEW">About</a>
+                <a href="#skills" class="hover:text-gold transition-colors hover-trigger" data-cursor="VIEW">Skills</a>
+                <a href="#projects" class="hover:text-gold transition-colors hover-trigger" data-cursor="VIEW">Projects</a>
+                <a href="#certifications" class="hover:text-gold transition-colors hover-trigger" data-cursor="VIEW">Certifications</a>
+                <a href="#experience" class="hover:text-gold transition-colors hover-trigger" data-cursor="VIEW">Experience</a>
+                <a href="#contact" class="px-4 py-2 border border-cream/30 rounded-full hover:border-gold hover:text-gold transition-all hover-trigger" data-cursor="HELLO">Contact</a>
+            </nav>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-toggle" class="md:hidden focus:outline-none p-2 hover-trigger" data-cursor="MENU" aria-label="Toggle Menu">
+                <svg class="w-6 h-6 stroke-current text-cream" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                    <line x1="3" y1="7" x2="21" y2="7" id="line1" class="transition-transform"/>
+                    <line x1="3" y1="17" x2="21" y2="17" id="line2" class="transition-transform"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE DRAWER MENU -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-nearblack text-cream z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center px-8 md:hidden">
+        <div class="font-mono text-xs text-gold uppercase tracking-widest mb-8">Navigation Menu</div>
+        <nav class="flex flex-col space-y-6 font-serif text-3xl">
+            <a href="#about" class="mobile-nav-link hover:text-gold transition-colors">About</a>
+            <a href="#skills" class="mobile-nav-link hover:text-gold transition-colors">Skills</a>
+            <a href="#projects" class="mobile-nav-link hover:text-gold transition-colors">Projects (03)</a>
+            <a href="#certifications" class="mobile-nav-link hover:text-gold transition-colors">Certifications</a>
+            <a href="#experience" class="mobile-nav-link hover:text-gold transition-colors">Experience</a>
+            <a href="#contact" class="mobile-nav-link hover:text-gold transition-colors">Contact</a>
+        </nav>
+        <div class="mt-12 pt-6 hairline-top font-mono text-xs text-cream/50 flex justify-between">
+            <span>Location: India</span>
+            <span>© 2026</span>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="relative min-h-screen pt-28 pb-16 px-6 md:px-12 flex flex-col justify-between overflow-hidden hairline-bottom">
+            <!-- Background Micro Grid -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#1A1A1A 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto">
+                
+                <!-- Hero Left Typography & Metadata -->
+                <div class="lg:col-span-7 space-y-8 z-10">
+                    
+                    <!-- Main Oversized Display Name -->
+                    <div class="relative">
+                        <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-light tracking-tight leading-none text-nearblack flex items-baseline flex-wrap">
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.2s;">O</span></span>
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.3s;">L</span></span>
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.4s;">I</span></span>
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.5s;">V</span></span>
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.6s;">I</span></span>
+                            <span class="char-wrap"><span class="char-inner" style="animation-delay: 0.7s;">A</span></span>
+                            <span class="font-mono text-xs sm:text-sm font-normal text-gold ml-3 align-super uppercase tracking-wider">©2026</span>
+                        </h1>
+                    </div>
+
+                    <!-- Subtitle -->
+                    <p class="font-serif italic text-2xl md:text-3xl text-nearblack/90 max-w-2xl leading-relaxed">
+                        Hello, I'm Olivia — an AI & Machine Learning enthusiast.
+                    </p>
+
+                    <!-- Supporting Description -->
+                    <p class="text-base md:text-lg text-charcoal max-w-xl font-light leading-relaxed">
+                        I explore the intersection of data, intelligence and technology to build meaningful solutions.
+                    </p>
+
+                    <!-- Three Minimal Tags & Location -->
+                    <div class="pt-4 space-y-4">
+                        <div class="flex flex-wrap gap-2 text-xs font-mono uppercase tracking-wider">
+                            <span class="px-3 py-1.5 border border-nearblack/20 rounded-full bg-cream/50 hover:border-gold hover:text-gold transition-colors">Artificial Intelligence</span>
+                            <span class="px-3 py-1.5 border border-nearblack/20 rounded-full bg-cream/50 hover:border-gold hover:text-gold transition-colors">Machine Learning</span>
+                            <span class="px-3 py-1.5 border border-nearblack/20 rounded-full bg-cream/50 hover:border-gold hover:text-gold transition-colors">Data Science</span>
+                        </div>
+                        <div class="flex items-center gap-2 font-mono text-xs text-charcoal/80 pt-2">
+                            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
+                            <span>Location: Tamil Nadu, India</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Hero Right: SIGNATURE FLOATING AI ID CARD -->
+                <div class="lg:col-span-5 flex justify-center items-center relative py-6 lg:py-0">
+                    
+                    <!-- Lanyard Cord / String Suspended from Top -->
+                    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-0.5 h-36 bg-gradient-to-b from-nearblack/10 via-nearblack/30 to-nearblack/70 z-0">
+                        <!-- Metallic Lanyard Clip -->
+                        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-6 border-2 border-nearblack bg-gold rounded-sm shadow-sm"></div>
+                    </div>
+
+                    <!-- Floating Card Outer Sway Wrapper -->
+                    <div class="id-card-wrapper z-10 w-full max-w-sm pt-6" id="hero-id-card-wrap">
+                        
+                        <!-- 3D Interactive Card Frame -->
+                        <div id="id-card" class="id-card-3d relative bg-cream border border-nearblack/20 rounded-2xl p-6 shadow-2xl overflow-hidden group hover-trigger cursor-pointer" data-cursor="INSPECT">
+                            
+                            <!-- Precision Corner Brackets for Scanner Framing -->
+                            <div class="card-bracket bracket-tl"></div>
+                            <div class="card-bracket bracket-tr"></div>
+                            <div class="card-bracket bracket-bl"></div>
+                            <div class="card-bracket bracket-br"></div>
+
+                            <!-- Glowing Laser Line Sweeper -->
+                            <div id="card-scan-laser" class="card-scan-laser"></div>
+
+                            <!-- Specular Sheen & Holographic Security Lines -->
+                            <div class="id-card-sheen absolute inset-0 z-20"></div>
+                            <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image: repeating-linear-gradient(45deg, #1A1A1A 0, #1A1A1A 1px, transparent 0, transparent 50px);"></div>
+
+                            <!-- Card Top Header Badge -->
+                            <div class="flex justify-between items-center mb-5 pb-3 border-b border-nearblack/15 font-mono text-[10px] text-nearblack/70 uppercase tracking-widest">
+                                <span id="id-card-status-badge" class="flex items-center gap-1.5 font-bold text-nearblack transition-colors duration-300">
+                                    <span id="id-status-dot" class="w-2 h-2 rounded-full bg-gold"></span>
+                                    <span id="id-status-text">VERIFIED IDENTITY</span>
+                                </span>
+                                <span>AI & DS // 2026</span>
+                            </div>
+
+                            <!-- Card Main Content: Portrait & Credentials -->
+                            <div class="flex gap-4 items-center">
+                                
+                                <!-- Replaceable Photo Container with Upload Trigger -->
+                                <div class="relative w-24 h-28 rounded-xl overflow-hidden bg-beige border border-nearblack/20 shrink-0 group/photo shadow-inner">
+                                    <img id="profile-photo-img" 
+                                         src="https://placehold.co/400x500/EAE3D6/1A1A1A?text=OLIVIA+PORTRAIT" 
+                                         alt="Olivia Portrait Placeholder" 
+                                         class="w-full h-full object-cover grayscale contrast-105 group-hover/photo:scale-105 transition-transform duration-500"
+                                         onerror="this.src='https://placehold.co/400x500/EAE3D6/1A1A1A?text=OLIVIA'"/>
+                                    
+                                    <!-- Replace Photo Hover Action (for user to test actual image) -->
+                                    <label for="photo-upload-input" class="absolute inset-0 bg-nearblack/75 opacity-0 group-hover/photo:opacity-100 transition-opacity flex flex-col justify-center items-center text-[9px] font-mono text-cream text-center p-1 cursor-pointer z-30">
+                                        <svg class="w-4 h-4 mb-1 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                                        Change Photo
+                                    </label>
+                                    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+                                </div>
+
+                                <!-- Personal Credentials Text -->
+                                <div class="space-y-1.5 text-left">
+                                    <div class="font-serif font-semibold text-2xl tracking-tight text-nearblack">OLIVIA</div>
+                                    <div class="font-mono text-[10px] uppercase text-gold font-semibold tracking-wider leading-tight">
+                                        AI & Machine Learning Enthusiast
+                                    </div>
+                                    <div class="font-mono text-[11px] text-charcoal pt-1">
+                                        <span class="block text-nearblack font-medium">B.E. AI & Data Science</span>
+                                        <span class="text-charcoal/80 text-[10px]">India</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Footer: QR Code & Security Barcode -->
+                            <div class="mt-5 pt-4 border-t border-nearblack/15 flex justify-between items-center">
+                                <div class="space-y-1">
+                                    <div class="font-mono text-[9px] text-charcoal uppercase tracking-widest">ID NO: 2026-AIDS-IN</div>
+                                    <!-- Simulated SVG Barcode -->
+                                    <svg class="h-6 w-36 text-nearblack opacity-80" viewBox="0 0 140 24" fill="currentColor">
+                                        <rect x="0" y="0" width="3" height="24"/><rect x="5" y="0" width="1" height="24"/><rect x="8" y="0" width="4" height="24"/><rect x="15" y="0" width="2" height="24"/><rect x="20" y="0" width="1" height="24"/><rect x="24" y="0" width="5" height="24"/><rect x="32" y="0" width="2" height="24"/><rect x="36" y="0" width="3" height="24"/><rect x="42" y="0" width="1" height="24"/><rect x="46" y="0" width="4" height="24"/><rect x="53" y="0" width="2" height="24"/><rect x="58" y="0" width="6" height="24"/><rect x="67" y="0" width="1" height="24"/><rect x="71" y="0" width="3" height="24"/><rect x="77" y="0" width="2" height="24"/><rect x="82" y="0" width="5" height="24"/><rect x="90" y="0" width="1" height="24"/><rect x="94" y="0" width="4" height="24"/><rect x="101" y="0" width="2" height="24"/><rect x="106" y="0" width="3" height="24"/><rect x="112" y="0" width="1" height="24"/><rect x="116" y="0" width="5" height="24"/><rect x="124" y="0" width="2" height="24"/><rect x="129" y="0" width="4" height="24"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Crisp SVG QR Code with Synchronized Laser Scanner -->
+                                <div id="card-qr-container" class="relative overflow-hidden w-12 h-12 bg-white p-1 rounded-md border border-nearblack/20 shadow-sm shrink-0 transition-all duration-300">
+                                    <div id="card-qr-laser" class="qr-scan-laser"></div>
+                                    <svg id="card-qr-svg" class="w-full h-full text-nearblack transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm9-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm13-2h2v2h-2v-2zm-4 0h2v2h-2v-2zm2 4h2v2h-2v-2zm2-2h2v2h-2v-2zm0 4h2v2h-2v-2zm-4 0h2v2h-2v-2zm2-6h2v2h-2v-2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Card Flip/Inspect Hint Badge -->
+                            <div class="mt-3 text-center">
+                                <span class="font-mono text-[9px] text-charcoal/70 uppercase tracking-widest group-hover:text-gold transition-colors">
+                                    [ Click to Inspect Details ]
+                                </span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Scroll Indicator Hairline at Bottom -->
+            <div class="pt-12 flex flex-col items-center justify-center opacity-70 hover:opacity-100 transition-opacity">
+                <span class="font-mono text-[10px] uppercase tracking-widest mb-2 text-charcoal">Scroll to Explore</span>
+                <div class="w-px h-10 bg-gradient-to-b from-nearblack via-gold to-transparent animate-pulse"></div>
+            </div>
+        </section>
+
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Eyebrow -->
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-px bg-gold"></span>
+                    <span class="font-mono text-xs uppercase tracking-widest text-charcoal">About Me</span>
+                </div>
+
+                <!-- Main Oversized Editorial Statement (Scroll reveal targets this) -->
+                <div class="max-w-5xl">
+                    <h2 id="about-statement" class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-nearblack leading-tight tracking-tight font-light">
+                        "I turn data into insights and ideas into intelligent solutions."
+                    </h2>
+                </div>
+
+                <!-- Two-Column Editorial Profile Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pt-6">
+                    
+                    <!-- Left: Supporting Narrative -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <p class="text-lg md:text-xl text-charcoal font-light leading-relaxed">
+                            I'm an Artificial Intelligence and Data Science graduate with an interest in Machine Learning, predictive analytics and intelligent technologies. I enjoy exploring data, understanding patterns and developing practical solutions through technology.
+                        </p>
+                        <p class="text-base text-charcoal/80 leading-relaxed font-light">
+                            Driven by structured thinking and research, my goal is to build machine learning models that address real-world complexity with simplicity and accuracy.
+                        </p>
+                    </div>
+
+                    <!-- Right: Structured Academic & Professional Grid -->
+                    <div class="lg:col-span-5 bg-beige/60 p-8 rounded-2xl border border-nearblack/15 space-y-6">
+                        <h3 class="font-serif text-xl text-nearblack font-medium pb-4 border-b border-nearblack/15">
+                            Academic & Focus Snapshot
+                        </h3>
+                        
+                        <div class="space-y-4 font-sans text-sm">
+                            <div class="space-y-1">
+                                <span class="font-mono text-xs uppercase text-gold">Degree</span>
+                                <p class="font-medium text-nearblack">B.E. Artificial Intelligence & Data Science</p>
+                            </div>
+
+                            <div class="space-y-1 pt-2 hairline-top">
+                                <span class="font-mono text-xs uppercase text-gold">Institution</span>
+                                <p class="font-medium text-nearblack">Vinayaka Mission's Kirupananda Variyar Engineering College, Salem</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4 pt-2 hairline-top">
+                                <div>
+                                    <span class="font-mono text-xs uppercase text-gold">Academic Standing</span>
+                                    <p class="font-serif text-2xl font-semibold text-nearblack mt-0.5">CGPA 8.1</p>
+                                </div>
+                                <div>
+                                    <span class="font-mono text-xs uppercase text-gold">Experience</span>
+                                    <p class="font-medium text-nearblack mt-1">Technical Writer</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1 pt-2 hairline-top">
+                                <span class="font-mono text-xs uppercase text-gold">Core Focus</span>
+                                <p class="text-charcoal text-xs leading-relaxed">Artificial Intelligence, Machine Learning, Data Analytics & Predictive Modeling</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 3. TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Eyebrow & Title -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-px bg-gold"></span>
+                            <span class="font-mono text-xs uppercase tracking-widest text-charcoal">Technical Capabilities</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-light text-nearblack">Tools I work with.</h2>
+                    </div>
+                    <span class="font-mono text-xs text-charcoal/70 uppercase">04 Key Categories</span>
+                </div>
+
+                <!-- 4 Editorial Skill Columns Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Skill Column 01: Programming -->
+                    <div class="bg-beige/40 p-8 rounded-2xl border border-nearblack/15 hover:border-gold/60 transition-all group hover-trigger" data-cursor="SKILLS">
+                        <div class="font-mono text-xs text-gold uppercase tracking-wider mb-2">01 // Stack</div>
+                        <h3 class="font-serif text-2xl text-nearblack font-normal mb-6">Programming</h3>
+                        <ul class="space-y-3 font-sans text-sm text-charcoal">
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Python</li>
+                            
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> SQL</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> HTML</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> CSS</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Column 02: Machine Learning -->
+                    <div class="bg-beige/40 p-8 rounded-2xl border border-nearblack/15 hover:border-gold/60 transition-all group hover-trigger" data-cursor="SKILLS">
+                        <div class="font-mono text-xs text-gold uppercase tracking-wider mb-2">02 // Core</div>
+                        <h3 class="font-serif text-2xl text-nearblack font-normal mb-6">Machine Learning</h3>
+                        <ul class="space-y-3 font-sans text-sm text-charcoal">
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Pandas</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Scikit-learn</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Support Vector Machine (SVM)</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Random Forest</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Decision Trees</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Predictive Modelling</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Column 03: Data & Tools -->
+                    <div class="bg-beige/40 p-8 rounded-2xl border border-nearblack/15 hover:border-gold/60 transition-all group hover-trigger" data-cursor="SKILLS">
+                        <div class="font-mono text-xs text-gold uppercase tracking-wider mb-2">03 // Ecosystem</div>
+                        <h3 class="font-serif text-2xl text-nearblack font-normal mb-6">Data & Tools</h3>
+                        <ul class="space-y-3 font-sans text-sm text-charcoal">
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Excel</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Jupyter Notebook</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> VS code</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skill Column 04: Core Concepts -->
+                    <div class="bg-beige/40 p-8 rounded-2xl border border-nearblack/15 hover:border-gold/60 transition-all group hover-trigger" data-cursor="SKILLS">
+                        <div class="font-mono text-xs text-gold uppercase tracking-wider mb-2">04 // Methods</div>
+                        <h3 class="font-serif text-2xl text-nearblack font-normal mb-6">Core Concepts</h3>
+                        <ul class="space-y-3 font-sans text-sm text-charcoal">
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Data Preprocessing</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Feature Selection</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Classification</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Data Analysis</li>
+                            <li class="flex items-center gap-2 group-hover:translate-x-1.5 transition-transform"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Natural Language Processing</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+                <!-- 4. SELECTED PROJECTS SECTION -->
+        <section id="projects" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+
+                <!-- Section Header -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-px bg-gold"></span>
+                            <span class="font-mono text-xs uppercase tracking-widest text-charcoal">Featured Portfolio</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-6xl font-light text-nearblack">Projects</h2>
+                    </div>
+                </div>
+
+                <!-- Projects Gallery -->
+                <div class="space-y-24">
+
+                    <!-- PROJECT 01: Agriculture Crop Yield Prediction -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center group">
+
+                        <!-- Visual Container Left -->
+                        <div class="lg:col-span-7 bg-beige rounded-2xl overflow-hidden border border-nearblack/15 shadow-sm relative hover-trigger cursor-pointer"
+                             data-cursor="EXPLORE"
+                             onclick="openProjectModal('proj-1')">
+
+                            <div class="relative h-80 sm:h-96 w-full flex items-center justify-center p-8 bg-gradient-to-br from-beige to-cream overflow-hidden">
+                                <!-- Visual: SVR test R² before vs after scaling the target -->
+                                <svg class="w-full h-full max-h-64 text-nearblack/80 transition-transform duration-700 group-hover:scale-105" viewBox="0 0 600 350" fill="none">
+                                    <text x="40" y="40" font-family="JetBrains Mono" font-size="11" fill="#1A1A1A">SVR TEST R² // BEFORE vs AFTER TARGET SCALING</text>
+
+                                    <!-- Zero line -->
+                                    <line x1="40" y1="200" x2="560" y2="200" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+                                    <text x="40" y="192" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A" opacity="0.7">R² = 0</text>
+
+                                    <!-- Bar 1: default SVR (-0.21) -->
+                                    <rect x="140" y="200" width="120" height="29" fill="#1A1A1A" opacity="0.35"/>
+                                    <text x="200" y="250" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1A1A1A">−0.21</text>
+                                    <text x="200" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">DEFAULT SVR</text>
+
+                                    <!-- Bar 2: target scaled (0.963) -->
+                                    <rect x="340" y="65" width="120" height="135" fill="#C99A55"/>
+                                    <text x="400" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1A1A1A">0.963</text>
+                                    <text x="400" y="300" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">TARGET (y) SCALED</text>
+                                </svg>
+
+                                <span class="absolute top-4 left-4 font-mono text-xs px-3 py-1 bg-cream/90 rounded-full border border-nearblack/10">01 // AGRI-TECH</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Details Right -->
+                        <div class="lg:col-span-5 space-y-6 lg:pl-6">
+                            <div class="font-mono text-xs text-gold uppercase tracking-widest">Machine Learning / Agriculture</div>
+                            <h3 class="font-serif text-3xl md:text-4xl text-nearblack font-light group-hover:text-gold transition-colors">
+                                Agriculture Crop Yield Prediction
+                            </h3>
+                            <p class="text-charcoal text-base font-light leading-relaxed">
+                                Predicts crop yield from climate, farming-input, country and crop-type data using Support Vector Regression. After removing 2,310 duplicate rows, scaling the target as well as the features raised the test R² from −0.21 to 0.96.
+                            </p>
+                            <div class="font-mono text-xs text-nearblack/70 tracking-wider">
+                                Technologies: <span class="text-nearblack font-semibold">Python | Pandas | Scikit-learn | SVR</span>
+                            </div>
+                            <button onclick="openProjectModal('proj-1')" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-nearblack font-semibold border-b border-nearblack pb-1 hover:border-gold hover:text-gold transition-all hover-trigger" data-cursor="VIEW">
+                                Read Case Study <span>→</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROJECT 02: Heart Failure Prediction -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center group lg:flex-row-reverse">
+
+                        <!-- Details Left -->
+                        <div class="lg:col-span-5 space-y-6 lg:pr-6 order-2 lg:order-1">
+                            <div class="font-mono text-xs text-gold uppercase tracking-widest">Data Science / Healthcare</div>
+                            <h3 class="font-serif text-3xl md:text-4xl text-nearblack font-light group-hover:text-gold transition-colors">
+                                Heart Failure Prediction
+                            </h3>
+                            <p class="text-charcoal text-base font-light leading-relaxed">
+                                Predicts patient survival from clinical records. After cleaning 3,680 duplicate rows, a Random Forest reached 0.96 accuracy, and balancing the training data with SMOTE cut missed deaths from 7 to 5 out of 79.
+                            </p>
+                            <div class="font-mono text-xs text-nearblack/70 tracking-wider">
+                                Technologies: <span class="text-nearblack font-semibold">Python | Scikit-learn | Random Forest | SMOTE</span>
+                            </div>
+                            <button onclick="openProjectModal('proj-2')" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-nearblack font-semibold border-b border-nearblack pb-1 hover:border-gold hover:text-gold transition-all hover-trigger" data-cursor="VIEW">
+                                Read Case Study <span>→</span>
+                            </button>
+                        </div>
+
+                        <!-- Visual Container Right -->
+                        <div class="lg:col-span-7 bg-beige rounded-2xl overflow-hidden border border-nearblack/15 shadow-sm relative hover-trigger cursor-pointer order-1 lg:order-2"
+                             data-cursor="EXPLORE"
+                             onclick="openProjectModal('proj-2')">
+
+                            <div class="relative h-80 sm:h-96 w-full flex items-center justify-center p-8 bg-gradient-to-br from-cream to-beige overflow-hidden">
+                                <!-- Visual: confusion matrix of Random Forest + SMOTE on the test set -->
+                                <svg class="w-full h-full max-h-64 text-nearblack transition-transform duration-700 group-hover:scale-105" viewBox="0 0 600 350" fill="none">
+                                    <text x="40" y="40" font-family="JetBrains Mono" font-size="11" fill="#1A1A1A">RANDOM FOREST + SMOTE // TEST SET (264 PATIENTS)</text>
+
+                                    <!-- Column labels -->
+                                    <text x="260" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">PRED: SURVIVED</text>
+                                    <text x="380" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">PRED: DIED</text>
+
+                                    <!-- Row labels -->
+                                    <text x="190" y="140" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">ACTUAL: SURVIVED</text>
+                                    <text x="190" y="230" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">ACTUAL: DIED</text>
+
+                                    <!-- Matrix cells -->
+                                    <rect x="200" y="90" width="120" height="90" fill="#EAE3D6" stroke="#1A1A1A" stroke-opacity="0.3"/>
+                                    <text x="260" y="143" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#1A1A1A">180</text>
+
+                                    <rect x="320" y="90" width="120" height="90" fill="#EAE3D6" stroke="#1A1A1A" stroke-opacity="0.3"/>
+                                    <text x="380" y="143" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#1A1A1A">5</text>
+
+                                    <rect x="200" y="180" width="120" height="90" fill="#EAE3D6" stroke="#1A1A1A" stroke-opacity="0.3"/>
+                                    <text x="260" y="233" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#1A1A1A">5</text>
+
+                                    <rect x="320" y="180" width="120" height="90" fill="#C99A55" stroke="#1A1A1A" stroke-opacity="0.3"/>
+                                    <text x="380" y="233" text-anchor="middle" font-family="Fraunces" font-size="30" fill="#1A1A1A">74</text>
+
+                                    <text x="40" y="305" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">MISSED DEATHS: 7 → 5 AFTER SMOTE</text>
+                                </svg>
+
+                                <span class="absolute top-4 left-4 font-mono text-xs px-3 py-1 bg-cream/90 rounded-full border border-nearblack/10">02 // HEALTH DATA</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                                        <!-- PROJECT 03: Semantic Search Engine -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center group">
+
+                        <!-- Visual Container Left -->
+                        <div class="lg:col-span-7 bg-beige rounded-2xl overflow-hidden border border-nearblack/15 shadow-sm relative hover-trigger cursor-pointer"
+                             data-cursor="EXPLORE"
+                             onclick="openProjectModal('proj-3')">
+
+                            <div class="relative h-80 sm:h-96 w-full flex items-center justify-center p-8 bg-gradient-to-br from-beige to-cream overflow-hidden">
+                                <!-- Visual: best match score of two queries vs the 0.45 threshold -->
+                                <svg class="w-full h-full max-h-64 text-nearblack/80 transition-transform duration-700 group-hover:scale-105" viewBox="0 0 600 350" fill="none">
+                                    <text x="40" y="40" font-family="JetBrains Mono" font-size="11" fill="#1A1A1A">BEST MATCH SCORE // vs THRESHOLD 0.45</text>
+
+                                    <line x1="40" y1="270" x2="560" y2="270" stroke="#1A1A1A" stroke-width="1" opacity="0.5"/>
+
+                                    <rect x="140" y="143" width="120" height="127" fill="#C99A55"/>
+                                    <text x="200" y="295" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1A1A1A">0.53</text>
+                                    <text x="200" y="320" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">MEDICINE QUERY</text>
+
+                                    <rect x="340" y="176" width="120" height="94" fill="#1A1A1A" opacity="0.35"/>
+                                    <text x="400" y="295" text-anchor="middle" font-family="JetBrains Mono" font-size="16" fill="#1A1A1A">0.39</text>
+                                    <text x="400" y="320" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">CAKE QUERY // REJECTED</text>
+
+                                    <line x1="40" y1="162" x2="560" y2="162" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
+                                    <text x="560" y="154" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#1A1A1A">THRESHOLD 0.45</text>
+                                </svg>
+
+                                <span class="absolute top-4 left-4 font-mono text-xs px-3 py-1 bg-cream/90 rounded-full border border-nearblack/10">03 // NLP SEARCH</span>
+                            </div>
+
+                        </div>
+
+                        <!-- Details Right -->
+                        <div class="lg:col-span-5 space-y-6 lg:pl-6">
+                            <div class="font-mono text-xs text-gold uppercase tracking-widest">NLP / Semantic Search</div>
+                            <h3 class="font-serif text-3xl md:text-4xl text-nearblack font-light group-hover:text-gold transition-colors">
+                                Semantic Search Engine
+                            </h3>
+                            <p class="text-charcoal text-base font-light leading-relaxed">
+                                Finds forum posts by meaning instead of exact words, using sentence embeddings and cosine similarity over 17,886 posts from 20 topics. Re-tuning the similarity threshold from 0.3 to 0.45 kept the engine from returning weak matches when the data grew.
+                            </p>
+                            <div class="font-mono text-xs text-nearblack/70 tracking-wider">
+                                Technologies: <span class="text-nearblack font-semibold">Python | Sentence-Transformers | Embeddings | Cosine Similarity</span>
+                            </div>
+                            <button onclick="openProjectModal('proj-3')" class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-nearblack font-semibold border-b border-nearblack pb-1 hover:border-gold hover:text-gold transition-all hover-trigger" data-cursor="VIEW">
+                                Read Case Study <span>→</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+               <!-- 5. CERTIFICATIONS & LEARNING SECTION -->
+        <section id="certifications" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+
+                <!-- Section Title -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-px bg-gold"></span>
+                            <span class="font-mono text-xs uppercase tracking-widest text-charcoal">Continuous Development</span>
+                        </div>
+                        <h2 class="font-serif text-4xl md:text-5xl font-light text-nearblack">Learning never stands still.</h2>
+                    </div>
+                    <span class="font-mono text-xs text-charcoal/70 uppercase">07 Records</span>
+                </div>
+
+                <!-- Certificate Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Cert 01: NoviTech Data Analytics -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">01 // COURSE</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Completed</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">30 Days MasterClass in Data Analytics</h3>
+                            <p class="font-sans text-xs text-charcoal">Issuing Organization: NoviTech R&amp;D</p>
+                            <p class="font-sans text-xs text-charcoal/70">06 Apr 2026 – 23 May 2026</p>
+                        </div>
+                        <button onclick="openCertModal('30 Days MasterClass in Data Analytics', 'NoviTech R&amp;D', 'certs/novitech.png')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                    <!-- Cert 02: Dubai One Million Prompters -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">02 // AI FOUNDATION</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Completed</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">Dubai One Million Prompters — Certificate of Completion</h3>
+                            <p class="font-sans text-xs text-charcoal">Issuing Organization: Dubai Centre for Artificial Intelligence / Dubai Future Foundation</p>
+                        </div>
+                        <button onclick="openCertModal('Dubai One Million Prompters — Certificate of Completion', 'Dubai Centre for AI / Dubai Future Foundation', 'certs/dubai-prompters.png')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                    <!-- Cert 03: Kaggle Pandas -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">03 // COURSE</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Completed</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">Kaggle Learn — Pandas</h3>
+                            <p class="font-sans text-xs text-charcoal">Issuing Organization: Kaggle</p>
+                            <p class="font-sans text-xs text-charcoal/70">23 Nov 2026</p>
+                        </div>
+                        <button onclick="openCertModal('Kaggle Learn — Pandas', 'Kaggle', 'certs/kaggle-pandas.png')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                    <!-- Badge 04: Claude 101 -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">04 // BADGE</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Completed</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">Claude 101 — Course Completion Badge</h3>
+                            <p class="font-sans text-xs text-charcoal">Issuing Organization: Claude Academy</p>
+                            <p class="font-sans text-xs text-charcoal/70">21 Nov 2026</p>
+                        </div>
+                        <button onclick="openCertModal('Claude 101 — Course Completion Badge', 'Claude Academy', 'certs/claude-101.png')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Badge</span> →
+                        </button>
+                    </div>
+
+                    <!-- Workshop 05: Industrial Robotics -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">05 // WORKSHOP</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Attended</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">Industrial Robotics Workshop</h3>
+                            <p class="font-sans text-xs text-charcoal">Synergy 2023, NIT Trichy</p>
+                            <p class="font-sans text-xs text-charcoal/70">25 Feb 2023</p>
+                        </div>
+                        <button onclick="openCertModal('Industrial Robotics Workshop', 'Synergy 2023, NIT Trichy', 'certs/robotics.jpg')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                    <!-- Workshop 06: Frontend Mania -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">06 // WORKSHOP</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Attended</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">Frontend Mania Workshop</h3>
+                            <p class="font-sans text-xs text-charcoal">KNOWMEET 2K23, Knowledge Institute of Technology, Salem</p>
+                            <p class="font-sans text-xs text-charcoal/70">11 Mar 2023</p>
+                        </div>
+                        <button onclick="openCertModal('Frontend Mania Workshop', 'KNOWMEET 2K23, Knowledge Institute of Technology', 'certs/frontend-mania.jpg')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY">
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                    <!-- Cert 07: NSS -->
+                    <div class="bg-beige/50 p-8 rounded-2xl border border-nearblack/15 space-y-6 flex flex-col justify-between group hover:border-gold transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-mono text-[10px] text-gold uppercase tracking-widest">07 // COMMUNITY</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-nearblack text-cream">Completed</span>
+                            </div>
+                            <h3 class="font-serif text-2xl text-nearblack">NSS Volunteer — National Service Scheme</h3>
+                            <p class="font-sans text-xs text-charcoal">Issuing Organization: National Service Scheme (NSS)</p>
+                            <p class="font-sans text-xs text-charcoal/70">02 Jul 2022 – 30 Sep 2024 · 45 hours</p>
+                        </div>
+                         <button onclick="openCertModal('NSS Volunteer Certificate', 'National Service Scheme', 'certs/nss.jpg')" class="font-mono text-xs uppercase text-nearblack font-semibold tracking-wider flex items-center gap-2 hover:text-gold transition-colors hover-trigger" data-cursor="VERIFY"> 
+                            <span>View Certificate</span> →
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!--         <!-- 6. EXPERIENCE SECTION -->
+        <section id="experience" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+
+                <!-- Section Header -->
+                <div class="flex items-center gap-3">
+                    <span class="w-8 h-px bg-gold"></span>
+                    <span class="font-mono text-xs uppercase tracking-widest text-charcoal">Professional Timeline</span>
+                </div>
+
+                <div class="max-w-3xl">
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-nearblack">Where ideas meet experience.</h2>
+                </div>
+
+                <!-- Timeline Entries -->
+                <div class="space-y-12 max-w-4xl pt-4">
+
+                    <!-- Entry 01: Chebees Solutions -->
+                    <div class="p-8 bg-beige/40 rounded-2xl border border-nearblack/15 space-y-4 relative group hover:border-gold transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-nearblack/10 pb-4">
+                            <div>
+                                <h3 class="font-serif text-2xl text-nearblack font-medium">Assistant Technical Writer</h3>
+                                <div class="font-mono text-xs text-gold">Chebees Solutions (a Resbee Info Technologies company)</div>
+                            </div>
+                            <span class="font-mono text-xs text-charcoal">9 months · Technical Writing</span>
+                        </div>
+                        <p class="text-charcoal text-base font-light leading-relaxed">
+                            Wrote and simplified technical documentation on machine learning and deep learning algorithms. Documented model architectures and workflows to help the team understand them.
+                        </p>
+                    </div>
+
+                    <!-- Entry 02: Projects & Self-Learning -->
+                    <div class="p-8 bg-beige/40 rounded-2xl border border-nearblack/15 space-y-4 relative group hover:border-gold transition-colors">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-nearblack/10 pb-4">
+                            <div>
+                                <h3 class="font-serif text-2xl text-nearblack font-medium">Projects &amp; Self-Learning</h3>
+                                <div class="font-mono text-xs text-gold">Self-directed · 2026</div>
+                            </div>
+                            <span class="font-mono text-xs text-charcoal">Python · Pandas · Machine Learning</span>
+                        </div>
+                        <p class="text-charcoal text-base font-light leading-relaxed">
+                            Built two end-to-end machine learning projects, crop yield prediction and heart failure prediction, covering data cleaning, model training and evaluation, and published both on GitHub. Alongside this, completed courses in data analytics and Pandas.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. HOW I APPROACH PROBLEMS SECTION -->
+        <section id="approach" class="py-24 px-6 md:px-12 bg-cream hairline-bottom">
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Section Header -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-px bg-gold"></span>
+                        <span class="font-mono text-xs uppercase tracking-widest text-charcoal">Methodology</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl font-light text-nearblack">From curiosity to creation.</h2>
+                </div>
+
+                <!-- 4 Step Horizontal Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Step 01 -->
+                    <div class="bg-beige/60 p-8 rounded-2xl border border-nearblack/15 space-y-6 relative group hover:border-gold transition-all">
+                        <div class="w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
+                        <div class="font-serif text-5xl text-nearblack/30 font-light group-hover:text-gold transition-colors">01</div>
+                        <h3 class="font-serif text-2xl text-nearblack">Explore</h3>
+                        <p class="text-charcoal text-sm font-light leading-relaxed">
+                            "I begin by understanding the problem and exploring the possibilities."
+                        </p>
+                    </div>
+
+                    <!-- Step 02 -->
+                    <div class="bg-beige/60 p-8 rounded-2xl border border-nearblack/15 space-y-6 relative group hover:border-gold transition-all">
+                        <div class="w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
+                        <div class="font-serif text-5xl text-nearblack/30 font-light group-hover:text-gold transition-colors">02</div>
+                        <h3 class="font-serif text-2xl text-nearblack">Analyze</h3>
+                        <p class="text-charcoal text-sm font-light leading-relaxed">
+                            "I examine data, identify patterns and discover meaningful insights."
+                        </p>
+                    </div>
+
+                    <!-- Step 03 -->
+                    <div class="bg-beige/60 p-8 rounded-2xl border border-nearblack/15 space-y-6 relative group hover:border-gold transition-all">
+                        <div class="w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
+                        <div class="font-serif text-5xl text-nearblack/30 font-light group-hover:text-gold transition-colors">03</div>
+                        <h3 class="font-serif text-2xl text-nearblack">Develop</h3>
+                        <p class="text-charcoal text-sm font-light leading-relaxed">
+                            "I apply technical knowledge and build practical solutions."
+                        </p>
+                    </div>
+
+                    <!-- Step 04 -->
+                    <div class="bg-beige/60 p-8 rounded-2xl border border-nearblack/15 space-y-6 relative group hover:border-gold transition-all">
+                        <div class="w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full"></div>
+                        <div class="font-serif text-5xl text-nearblack/30 font-light group-hover:text-gold transition-colors">04</div>
+                        <h3 class="font-serif text-2xl text-nearblack">Improve</h3>
+                        <p class="text-charcoal text-sm font-light leading-relaxed">
+                            "I continuously learn, test and refine my approach."
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 8. CONTACT SECTION -->
+        <section id="contact" class="py-28 px-6 md:px-12 bg-beige hairline-bottom">
+            <div class="max-w-5xl mx-auto text-center space-y-12">
+                
+                <div class="font-mono text-xs text-gold uppercase tracking-widest">Inquiries & Collaboration</div>
+                
+                <h2 class="font-serif text-4xl sm:text-5xl md:text-7xl font-light text-nearblack leading-tight max-w-4xl mx-auto">
+                    Let's Create Something Intelligent.
+                </h2>
+
+                <p class="text-lg md:text-xl text-charcoal font-light max-w-2xl mx-auto leading-relaxed">
+                    I'm always interested in learning, collaborating and exploring opportunities in AI, Machine Learning and Data Science.
+                </p>
+
+                <!-- Magnetic Main Pill Button -->
+                <div class="pt-4">
+                    <button onclick="openContactDrawer()" class="magnetic-btn inline-flex items-center gap-3 px-10 py-5 bg-nearblack text-cream rounded-full font-mono text-sm uppercase tracking-widest shadow-xl hover:bg-gold hover:text-nearblack transition-all hover-trigger" data-cursor="CONNECT">
+                        <span>Let's Connect</span>
+                        <span>→</span>
+                    </button>
+                </div>
+
+                <!-- Editorial Contact Details Grid -->
+                <div class="pt-16 hairline-top grid grid-cols-1 sm:grid-cols-4 gap-8 text-left font-sans text-sm items-center">
+                    
+                    <!-- Email Card -->
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs uppercase text-gold">Direct Email</span>
+                        <div class="flex items-center gap-2">
+                            <span class="font-medium text-nearblack">[pojaksiu@gmail.com]</span>
+                            <button onclick="copyEmail('[ pojaksiu@gmail.com]')" class="text-xs font-mono border border-nearblack/20 px-2 py-0.5 rounded hover:bg-nearblack hover:text-cream transition-colors">Copy</button>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn Card -->
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs uppercase text-gold">LinkedIn Profile</span>
+                        <div>
+                            <a href="linkedin.com/in/oliviapojaksiu" target="_blank" rel="noopener" class="font-medium text-nearblack hover:text-gold transition-colors flex items-center gap-1">
+                                linkedin.com/in/oliviapojaksiu ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- GitHub Card -->
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs uppercase text-gold">GitHub Repository</span>
+                        <div>
+                            <a href="https://github.com/Olivia-pojaksiu" target="_blank" rel="noopener" class="font-medium text-nearblack hover:text-gold transition-colors flex items-center gap-1">
+                                https://github.com/Olivia-pojaksiu ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Synchronized Contact QR Code Card -->
+                    <div class="space-y-2 flex flex-col items-start sm:items-end">
+                        <span class="font-mono text-xs uppercase text-gold">Portfolio QR</span>
+                        <div id="contact-qr-container" class="relative overflow-hidden w-16 h-16 bg-white p-1.5 rounded-lg border border-nearblack/20 shadow-sm shrink-0 transition-all duration-300">
+                            <div id="contact-qr-laser" class="qr-scan-laser"></div>
+                            <svg id="contact-qr-svg" class="w-full h-full text-nearblack transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm9-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm13-2h2v2h-2v-2zm-4 0h2v2h-2v-2zm2 4h2v2h-2v-2zm2-2h2v2h-2v-2zm0 4h2v2h-2v-2zm-4 0h2v2h-2v-2zm2-6h2v2h-2v-2z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- 9. FOOTER -->
+    <footer class="py-12 px-6 md:px-12 bg-cream font-sans text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-charcoal">
+            
+            <div class="font-serif text-lg text-nearblack">
+                OLIVIA © 2026
+            </div>
+
+            <div class="font-mono text-center text-charcoal/80">
+                Designed with curiosity. Built with purpose.
+            </div>
+
+            <!-- Footer Links -->
+            <div class="flex items-center space-x-6 font-mono text-[11px] uppercase tracking-wider">
+                <a href="#hero" class="hover:text-gold transition-colors">Top</a>
+                <a href="#about" class="hover:text-gold transition-colors">About</a>
+                <a href="#projects" class="hover:text-gold transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- MODAL 1: PROJECT CASE STUDY DRAWER -->
+    <div id="project-modal" class="fixed inset-0 z-50 bg-nearblack/80 modal-blur opacity-0 pointer-events-none transition-opacity duration-300 flex justify-end">
+        <div class="bg-cream w-full max-w-2xl h-full overflow-y-auto p-8 sm:p-12 space-y-8 shadow-2xl relative">
+            <button onclick="closeProjectModal()" class="absolute top-8 right-8 font-mono text-xs uppercase px-4 py-2 border border-nearblack/20 rounded-full hover:bg-nearblack hover:text-cream transition-colors">
+                [ Close ESC ]
+            </button>
+            <div id="modal-project-content" class="space-y-6 pt-8">
+                <!-- Injected via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 2: CERTIFICATE LIGHTBOX MODAL -->
+    <div id="cert-modal" class="fixed inset-0 z-50 bg-nearblack/90 modal-blur opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-6">
+        <div class="bg-cream rounded-2xl max-w-3xl w-full p-8 space-y-6 shadow-2xl relative border border-nearblack/20">
+            <button onclick="closeCertModal()" class="absolute top-6 right-6 font-mono text-xs uppercase px-3 py-1.5 border border-nearblack/20 rounded-full hover:bg-nearblack hover:text-cream transition-colors">
+                ✕ Close
+            </button>
+            
+            <div class="space-y-2">
+                <span class="font-mono text-xs text-gold uppercase" id="cert-modal-org">Issuing Org</span>
+                <h3 class="font-serif text-2xl text-nearblack" id="cert-modal-title">Certificate Title</h3>
+            </div>
+
+            <!-- Certificate Preview Container with Upload Test Action -->
+            <div class="relative bg-beige rounded-xl overflow-hidden border border-nearblack/15 flex justify-center items-center min-h-[300px] group/cert">
+                <img id="cert-modal-img" src="" alt="Certificate Preview" class="max-h-[450px] w-auto object-contain">
+                
+                <!-- Replace Certificate Image Label for Olivia to test local files -->
+                <label for="cert-upload-input" class="absolute inset-0 bg-nearblack/75 opacity-0 group-hover/cert:opacity-100 transition-opacity flex flex-col justify-center items-center text-xs font-mono text-cream text-center p-4 cursor-pointer">
+                    <svg class="w-6 h-6 mb-2 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    Test Local Certificate Image File
+                </label>
+                <input type="file" id="cert-upload-input" accept="image/*" class="hidden" onchange="previewCertPhoto(event)">
+            </div>
+
+            <div class="flex justify-between items-center pt-2 font-mono text-xs text-charcoal">
+                <span>Status: Verified Official Record</span>
+                <span class="text-gold">© Olivia Portfolio</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL 3: DIRECT CONTACT / COPY EMAIL TOAST -->
+    <div id="toast" class="fixed bottom-8 right-8 z-50 bg-nearblack text-cream px-6 py-4 rounded-xl shadow-2xl font-mono text-xs flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        <span id="toast-msg">Email copied to clipboard!</span>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC & ANIMATIONS -->
+    <script>
+        /* 1. Page Loader Curtain Release */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('page-loader');
+                loader.classList.add('loader-hidden');
+            }, 600);
+        });
+
+        /* 2. Custom Desktop Cursor Logic */
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        const cursorText = document.getElementById('cursor-text');
+
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+        });
+
+        function animateCursor() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor Contextual Hover Triggers
+        document.querySelectorAll('.hover-trigger').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                const label = el.getAttribute('data-cursor') || '';
+                cursorRing.classList.add('active-hover');
+                cursorText.textContent = label;
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.classList.remove('active-hover');
+                cursorText.textContent = '';
+            });
+        });
+
+        /* 3. Mobile Navigation Drawer Toggle */
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        let drawerOpen = false;
+
+        mobileToggle.addEventListener('click', () => {
+            drawerOpen = !drawerOpen;
+            if (drawerOpen) {
+                mobileDrawer.classList.remove('translate-x-full');
+            } else {
+                mobileDrawer.classList.add('translate-x-full');
+            }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('translate-x-full');
+                drawerOpen = false;
+            });
+        });
+
+        /* 4. Scroll Progress & Scroll Parallax Transformations */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            // Scroll Transform on ID Card (scales and moves up subtly)
+            const idCardWrap = document.getElementById('hero-id-card-wrap');
+            if (winScroll < 800) {
+                const scaleVal = Math.max(0.85, 1 - winScroll * 0.0003);
+                const transY = winScroll * 0.15;
+                idCardWrap.style.transform = `translateY(-${transY}px) scale(${scaleVal})`;
+            }
+        });
+
+        /* 5. 3D Tilt Effect on Digital AI ID Card */
+        const idCard = document.getElementById('id-card');
+        idCard.addEventListener('mousemove', (e) => {
+            const rect = idCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -12;
+            const rotateY = ((x - centerX) / centerX) * 12;
+
+            idCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        idCard.addEventListener('mouseleave', () => {
+            idCard.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+
+        /* 6. Client-Side Photo Upload Previews (for Olivia to test her photo!) */
+        function previewProfilePhoto(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-photo-img');
+                output.src = reader.result;
+                showToast("Profile photograph updated!");
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function previewCertPhoto(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('cert-modal-img');
+                output.src = reader.result;
+                showToast("Certificate preview updated!");
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        /* 7. Detailed Case Study Modal Data & Controls */
+        const projectsData = {
+                        'proj-1': {
+                title: "Agriculture Crop Yield Prediction",
+                category: "Machine Learning / Agriculture",
+                tech: "Python | Pandas | Scikit-learn | SVR",
+                description: "Predicts crop yield from climate, farming-input, country and crop-type data using Support Vector Regression. Scaling the target as well as the features raised the test R² from −0.21 to 0.96.",
+                details: [
+                    "Problem: Crop yield changes with weather, farming inputs, the country and the type of crop. A model that predicts yield can help with planning.",
+                    "Data cleaning: Used a public Kaggle crop yield dataset. Found and removed 2,310 duplicate rows, leaving 25,932 clean records with no missing values.",
+                    "Preparation: One-hot encoded country and crop type (116 columns in total), split the data 80/20 into training and test sets, and scaled the numeric columns using only the training data so no test information leaked in.",
+                    "Model and result: With default settings, SVR scored an R² of −0.21 on the test set, which is worse than always guessing the average. After scaling the target (yield) with a separate scaler and converting predictions back, R² rose to 0.963.",
+                    "Key takeaway: SVR is very sensitive to the scale of the data, so preprocessing mattered more than the choice of model.",
+                    "<a href='https://github.com/Olivia-pojaksiu/crop_yield_prediction' target='_blank' rel='noopener' class='font-mono text-xs uppercase tracking-widest text-nearblack border-b border-nearblack hover:text-gold hover:border-gold'>View on GitHub ↗</a>"
+                ]
+            },
+            'proj-2': {
+                title: "Heart Failure Prediction",
+                category: "Data Science / Healthcare",
+                tech: "Python | Pandas | Scikit-learn | Decision Tree | Random Forest | SMOTE",
+                description: "Predicts patient survival from clinical records. Balancing the training data with SMOTE cut missed deaths from 7 to 5 out of 79.",
+                details: [
+                    "Problem: Early risk detection can support clinical decisions, and in healthcare, missing a high-risk patient is usually worse than a false alarm.",
+                    "Data cleaning: The dataset had 5,000 rows, but 3,680 were duplicates. Removing them left 1,320 unique patients. Without this step, the same patient could appear in both training and test sets and inflate the scores.",
+                    "Models: A Decision Tree baseline scored 0.93 accuracy. A Random Forest scored 0.96 and missed 7 of the 79 deaths in the test set, compared with 9 for the Decision Tree.",
+                    "Class imbalance: The training set had 738 survivors and only 318 deaths. SMOTE created synthetic examples of the minority class on the training data only, giving 738 vs 738.",
+                    "Result: After retraining on the balanced data, the Random Forest missed 5 deaths instead of 7, at the cost of 2 more false alarms (3 → 5).",
+                    "<a href='https://github.com/Olivia-pojaksiu/heart_failure_prediction' target='_blank' rel='noopener' class='font-mono text-xs uppercase tracking-widest text-nearblack border-b border-nearblack hover:text-gold hover:border-gold'>View on GitHub ↗</a>"
+                ]
+            },
+        
+            'proj-3': {
+                title: "Semantic Search Engine",
+                category: "NLP / Semantic Search",
+                tech: "Python | Sentence-Transformers | Scikit-learn | Embeddings | Cosine Similarity",
+                description: "Finds forum posts by meaning instead of exact words, using sentence embeddings and cosine similarity over 17,886 posts from 20 topics. Re-tuning the similarity threshold from 0.3 to 0.45 kept the engine from returning weak matches when the data grew.",
+                details: [
+                    "Problem: Keyword search only finds text that contains the exact words typed. A search for side effects of a medication should also find posts that say it differently, so I built a search that compares meaning.",
+                    "Data: Used the 20 Newsgroups dataset built into scikit-learn, with headers, signatures and quoted replies removed. Dropped posts of 50 characters or fewer, leaving 17,886 posts from all 20 topics.",
+                    "Method: The all-MiniLM-L6-v2 model turns every post into an embedding, a list of 384 numbers that captures its meaning. The query becomes an embedding too, and cosine similarity scores how close it is to each post. The top 3 are shown. Encoding used batches of 64 posts on a Colab T4 GPU.",
+                    "Two versions: I built v1 first on 1,000 posts from 4 topics, then upgraded to v2 with all 20 topics and GPU encoding.",
+                    "No-match check: If even the best score is below a threshold, the engine says 'No good match found' instead of showing weak results. With 4 topics, a threshold of 0.3 rejected the query 'how to bake a chocolate cake' (score 0.22). With 20 topics the same query scored 0.39 against loosely related food posts and slipped through, so I raised the threshold to 0.45.",
+                    "Result: The query 'what are the side effects of this medication' scored 0.53 and returned posts about medicines and side effects, even though they did not use the same words.",
+                    "Key takeaway: A threshold has to be tuned again when the data changes. I chose 0.45 by testing a few queries, so the next step is testing more queries and using a bigger, better dataset.",
+                    "<a href='https://github.com/Olivia-pojaksiu/semantic-search-engine' target='_blank' rel='noopener' class='font-mono text-xs uppercase tracking-widest text-nearblack border-b border-nearblack hover:text-gold hover:border-gold'>View on GitHub ↗</a>"
+                ]
+            },
+            };
+
+        const projectModal = document.getElementById('project-modal');
+        const modalContent = document.getElementById('modal-project-content');
+
+        function openProjectModal(id) {
+            const data = projectsData[id];
+            if (!data) return;
+
+            let detailsHTML = data.details.map(d => `<p class="text-charcoal text-sm leading-relaxed">${d}</p>`).join('');
+
+            modalContent.innerHTML = `
+                <div class="font-mono text-xs text-gold uppercase tracking-widest">${data.category}</div>
+                <h3 class="font-serif text-3xl sm:text-4xl text-nearblack font-light">${data.title}</h3>
+                <div class="font-mono text-xs text-nearblack/80 pb-4 border-b border-nearblack/15">
+                    Stack: <span class="font-semibold text-nearblack">${data.tech}</span>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <h4 class="font-serif text-xl text-nearblack font-medium">Project Overview & Methodology</h4>
+                    <p class="text-base text-nearblack font-light">${data.description}</p>
+                    <div class="space-y-4 pt-4 border-t border-nearblack/10">
+                        ${detailsHTML}
+                    </div>
+                </div>
+            `;
+
+            projectModal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        /* 8. Certificate Lightbox Modal Controls */
+        const certModal = document.getElementById('cert-modal');
+        function openCertModal(title, org, imgSrc) {
+            document.getElementById('cert-modal-title').textContent = title;
+            document.getElementById('cert-modal-org').textContent = "Issuing Org: " + org;
+            document.getElementById('cert-modal-img').src = imgSrc;
+
+            certModal.classList.remove('opacity-0', 'pointer-events-none');
+        }
+
+        function closeCertModal() {
+            certModal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        /* 9. Toast Notification Handler */
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function copyEmail(email) {
+            const el = document.createElement('textarea');
+            el.value = email;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("Copied: " + email);
+        }
+
+        function openContactDrawer() {
+            copyEmail("[YOUR EMAIL]");
+        }
+
+        /* 10. Intersection Observer for Scroll Reveals */
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('#about, #skills, #projects, #certifications, #experience, #approach, #contact').forEach(sec => {
+            sec.classList.add('transition-all', 'duration-700', 'transform');
+            revealObserver.observe(sec);
+        });
+
+        /* 11. Synchronized Digital AI ID Card & QR Code Scanner Cycle (3s interval) */
+        function initScannerCycle() {
+            const cardElement = document.getElementById('id-card');
+            const cardLaser = document.getElementById('card-scan-laser');
+            const cardQrLaser = document.getElementById('card-qr-laser');
+            const contactQrLaser = document.getElementById('contact-qr-laser');
+            
+            const cardQrContainer = document.getElementById('card-qr-container');
+            const contactQrContainer = document.getElementById('contact-qr-container');
+
+            const statusDot = document.getElementById('id-status-dot');
+            const statusText = document.getElementById('id-status-text');
+
+            function triggerScanSequence() {
+                // Phase 1: Begin Scan Sweep (0s - 1.6s)
+                cardElement.classList.add('scanning');
+                cardElement.classList.remove('verified-flash');
+
+                // Trigger laser lines
+                [cardLaser, cardQrLaser, contactQrLaser].forEach(laser => {
+                    if (laser) {
+                        laser.classList.remove('active-scan');
+                        void laser.offsetWidth; // Force reflow
+                        laser.classList.add('active-scan');
+                    }
+                });
+
+                // Update Status Readout Badge to SCANNING... with animated dots
+                if (statusDot) {
+                    statusDot.className = 'w-2 h-2 rounded-full bg-gold animate-ping';
+                }
+                if (statusText) {
+                    statusText.innerHTML = 'SCANNING<span class="inline-flex"><span class="blink-dot">.</span><span class="blink-dot" style="animation-delay:0.2s">.</span><span class="blink-dot" style="animation-delay:0.4s">.</span></span>';
+                    statusText.className = 'text-gold font-bold font-mono tracking-wider';
+                }
+
+                // Phase 2: Sweep Concludes -> Trigger "✓ VERIFIED" & Emerald Pulse (1.6s)
+                setTimeout(() => {
+                    cardElement.classList.remove('scanning');
+                    cardElement.classList.add('verified-flash');
+
+                    // Status Readout Badge -> ✓ VERIFIED
+                    if (statusDot) {
+                        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500';
+                    }
+                    if (statusText) {
+                        statusText.innerHTML = '✓ VERIFIED';
+                        statusText.className = 'text-emerald-600 font-bold font-mono tracking-wider';
+                    }
+
+                    // Pulse QR Containers in Emerald Green
+                    [cardQrContainer, contactQrContainer].forEach(qr => {
+                        if (qr) qr.classList.add('qr-pulse-active');
+                    });
+
+                    // Phase 3: Reset to Standby/Idle (after 0.5s verified flash -> at 2.1s mark)
+                    setTimeout(() => {
+                        cardElement.classList.remove('verified-flash');
+
+                        [cardQrContainer, contactQrContainer].forEach(qr => {
+                            if (qr) qr.classList.remove('qr-pulse-active');
+                        });
+
+                        if (statusDot) {
+                            statusDot.className = 'w-2 h-2 rounded-full bg-gold';
+                        }
+                        if (statusText) {
+                            statusText.innerHTML = 'VERIFIED IDENTITY';
+                            statusText.className = 'text-nearblack font-bold';
+                        }
+                    }, 500); // 0.5s flash duration
+
+                }, 1600); // Sweep duration 1.6s
+            }
+
+            // Start first scan after initial page intro load
+            setTimeout(() => {
+                triggerScanSequence();
+                setInterval(triggerScanSequence, 3000); // Continuous 3-second cycle
+            }, 1000);
+        }
+
+        // Initialize scanner loop when DOM is ready
+        document.addEventListener('DOMContentLoaded', initScannerCycle);
+    </script>
+</body>
+</html>
